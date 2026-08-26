@@ -10,7 +10,7 @@ recommendations, and deployment notes.
 - Backend: Node.js + Express (service-based architecture)
 - Database: MongoDB + Mongoose
 - Auth: Clerk (sign-in, sign-up, protected routes, protected API)
-- AI: Anthropic or OpenAI — called **only from the backend**, key never touches the browser
+- AI: Anthropic or OpenAI — called, key never touches the browser
 - DevOps: Docker + docker-compose
 
 ---
