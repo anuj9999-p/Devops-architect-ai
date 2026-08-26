@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-blueprint-950 text-blueprint-text font-body antialiased;
+}
+
+::selection {
+  background: rgba(94, 234, 212, 0.25);
+}
+
+/* thin scrollbar, dev-tool feel */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b1220;
+}
+::-webkit-scrollbar-thumb {
+  background: #243254;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2f4066;
+}
+
+.bg-grid {
+  background-image: theme("backgroundImage.blueprint");
+  background-size: theme("backgroundSize.grid");
+}
+
+.card {
+  @apply relative rounded-xl border border-blueprint-border bg-blueprint-800/60 backdrop-blur-sm;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-accent px-4 py-2.5 font-display text-sm font-semibold text-blueprint-950 transition hover:brightness-110 active:brightness-95 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-blueprint-border bg-blueprint-700/50 px-4 py-2.5 font-display text-sm font-semibold text-blueprint-text transition hover:border-cyan-accent/50 hover:text-cyan-accent disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.label-eyebrow {
+  @apply font-mono text-xs uppercase tracking-[0.2em] text-cyan-accent/80;
+}
+
+.focus-ring {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent focus-visible:ring-offset-2 focus-visible:ring-offset-blueprint-950;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

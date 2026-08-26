@@ -1,0 +1,36 @@
+name: Trigger Render Deploy
+
+# Render auto-deploys both services on every push to main once the
+# Blueprint (render.yaml) is connected (see README section 8b). This
+# workflow is OPTIONAL — it's only useful if you want to:
+#   a) manually force a redeploy without pushing a new commit
+#      (e.g. right after changing an env var in the Render dashboard), or
+#   b) redeploy specifically on version tags (v1.2.0) rather than every
+#      push to main.
+#
+# It does nothing unless you've added the two deploy hook URLs as repo
+# secrets (Render dashboard -> service -> Settings -> Deploy Hook).
+# If the secrets aren't set, the steps are skipped rather than failing,
+# so this workflow is safe to leave in even if you don't use it.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch: {}
+
+jobs:
+  trigger-render:
+    name: Ping Render deploy hooks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger backend deploy
+        if: ${{ secrets.RENDER_BACKEND_DEPLOY_HOOK != '' }}
+        run: curl -fsS -X POST "${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}"
+
+      - name: Trigger frontend deploy
+        if: ${{ secrets.RENDER_FRONTEND_DEPLOY_HOOK != '' }}
+        run: curl -fsS -X POST "${{ secrets.RENDER_FRONTEND_DEPLOY_HOOK }}"
+
+      - name: No hooks configured
+        if: ${{ secrets.RENDER_BACKEND_DEPLOY_HOOK == '' && secrets.RENDER_FRONTEND_DEPLOY_HOOK == '' }}
+        run: echo "No RENDER_*_DEPLOY_HOOK secrets set — nothing to trigger. See README section 8b."
