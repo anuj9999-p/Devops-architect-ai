@@ -1,5 +1,5 @@
 # ---- Backend Dockerfile: DevOps Architect AI API ----
-FROM node:20-alpine AS base
+FROM node:25-alpine AS base
 WORKDIR /usr/src/app
 
 # Install dependencies first (better layer caching)
